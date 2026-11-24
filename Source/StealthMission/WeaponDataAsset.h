@@ -83,6 +83,10 @@ public:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Sound", meta = (ClampMin = "0.0"))
     float NoiseLoudness = 2.0f;
 
+    // Громкость шума в точке попадания пули (стена, пол). Боты рядом с местом удара слышат его даже при глушителе. 0 = без шума
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Sound", meta = (ClampMin = "0.0"))
+    float ImpactNoiseLoudness = 0.6f;
+
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Sound")
     USoundBase* ReloadSound;
 
