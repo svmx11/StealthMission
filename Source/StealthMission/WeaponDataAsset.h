@@ -67,6 +67,33 @@ public:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
     float BaseDamage;
 
+    // --- Fire modes ---
+    // Выстрелов за одну активацию в режиме Burst
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Fire", meta = (ClampMin = "1"))
+    int32 BurstCount = 3;
+
+    // Пауза после очереди в режиме Burst, сек (сверх обычного интервала между выстрелами)
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Fire", meta = (ClampMin = "0.0"))
+    float BurstCooldown = 0.3f;
+
+    // --- Pellets (shotgun) ---
+    // Дробинок за выстрел. 1 = обычная пуля
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Pellets", meta = (ClampMin = "1"))
+    int32 PelletsPerShot = 1;
+
+    // Конус разлёта дробинок вокруг направления выстрела, градусы. Не зависит от прицеливания
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Pellets", meta = (ClampMin = "0.0"))
+    float PelletSpreadAngle = 0.f;
+
+    // --- Damage ---
+    // Множитель урона от дистанции: X = см, Y = множитель. Пусто = без спада
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Damage")
+    TObjectPtr<class UCurveFloat> DamageFalloffCurve = nullptr;
+
+    // Множитель урона по зоне попадания (Hit.Zone.Head = 3 и т.д.). Зоны, которых нет в списке, = 1
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Damage", meta = (Categories = "Hit.Zone"))
+    TMap<FGameplayTag, float> HitZoneDamageMultipliers;
+
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ammo")
     int32 MagazineSize;
 
@@ -94,7 +121,7 @@ public:
     float Range = 5000.f;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
-    TEnumAsByte<ECollisionChannel> TraceChannel = ECC_Visibility;
+    TEnumAsByte<ETraceTypeQuery> TraceChannel = TraceTypeQuery1;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
     float HipFireSpreadAngle = 5.0f;   // градусы конуса разброса от бедра
